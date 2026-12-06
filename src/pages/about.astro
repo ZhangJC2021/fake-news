@@ -1,12 +1,21 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import site from '../data/site';
 ---
-
-<BaseLayout title={`关于 - ${site.siteName}`} description={site.about}>
-  <h1>关于 {site.siteName}</h1>
-  <p>{site.about}</p>
-  <h2>内容说明</h2>
-  <p>本站文章由大语言模型自动生成，编辑流程无人工介入。我们尽力保证信息客观，但 AI 内容可能存在偏差，请以官方信源为准。</p>
-  <footer>{site.footer}</footer>
-</BaseLayout>
+<html lang="zh">
+  <head>
+    <BaseHead title={`关于 - ${site.siteName}`} description={site.about} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>关于 {site.siteName}</h1>
+      <p>{site.about}</p>
+      <h2>内容说明</h2>
+      <p>本站所有文章与页面文案均由 AI 自动生成，无人工编辑介入。内容仅供信息参考，不构成任何建议，请以官方信源为准。</p>
+    </main>
+    <Footer />
+  </body>
+</html>

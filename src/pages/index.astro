@@ -1,5 +1,7 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import site from '../data/site';
 import { getCollection } from 'astro:content';
 
@@ -7,20 +9,27 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 20);
 ---
-
-<BaseLayout title={site.siteName} description={site.tagline}>
-  <h1>{site.siteName}</h1>
-  <p class="tagline">{site.tagline}</p>
-  <p class="about">{site.about}</p>
-
-  <h2>最新文章</h2>
-  <ul class="post-list">
-    {posts.map(post => (
-      <li>
-        <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
-        <time>{post.data.pubDate.toISOString().slice(0,10)}</time>
-        <p>{post.data.description}</p>
-      </li>
-    ))}
-  </ul>
-</BaseLayout>
+<html lang="zh">
+  <head>
+    <BaseHead title={site.siteName} description={site.tagline} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>{site.siteName}</h1>
+      <p>{site.tagline}</p>
+      <p>{site.about}</p>
+      <h2>最新文章</h2>
+      <ul>
+        {posts.map(post => (
+          <li>
+            <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+            <time>{post.data.pubDate.toISOString().slice(0, 10)}</time>
+            <p>{post.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </main>
+    <Footer />
+  </body>
+</html>
