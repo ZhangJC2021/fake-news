@@ -23,7 +23,7 @@ const posts = (await getCollection('blog'))
       <ul>
         {posts.map(post => (
           <li>
-            <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+		  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
             <time>{post.data.pubDate.toISOString().slice(0, 10)}</time>
             <p>{post.data.description}</p>
           </li>
