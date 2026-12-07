@@ -19,16 +19,6 @@ const posts = (await getCollection('blog'))
       <h1>{site.siteName}</h1>
       <p>{site.tagline}</p>
       <p>{site.about}</p>
-      <h2>最新文章</h2>
-      <ul>
-        {posts.map(post => (
-          <li>
-		  <a href={`/blog/${post.id}/`}>{post.data.title}</a>
-            <time>{post.data.pubDate.toISOString().slice(0, 10)}</time>
-            <p>{post.data.description}</p>
-          </li>
-        ))}
-      </ul>
     </main>
     <Footer />
   </body>
